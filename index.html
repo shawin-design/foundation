@@ -1,0 +1,299 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+
+<head>
+    <meta charset="UTF-8">
+    <title>Christian Foundation Fellowship</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+</head>
+
+<body>
+    <header>
+        <img src="images/cffi.png" alt="CFF Logo">
+        <div class="header-text">
+            <h1>Christian Foundation Fellowship</h1>
+            <p>Rooted in Christ, Growing in Grace</p>
+        </div>
+        <button class="menu-toggle" onclick="toggleMenu()">☰</button>
+        <nav>
+            <ul id="menu">
+                <li><a href="/index.html">Home</a></li>
+                <li><a href="/about.html">About Us</a></li>
+                <li><a href="/sermons.html">Sermons</a></li>
+                <li><a href="/contact.html">Contact</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <script>
+        function toggleMenu() {
+            const menu = document.querySelector("nav ul");
+            menu.classList.toggle("show");
+
+            // Animate each link with staggered delay
+            const links = menu.querySelectorAll("li");
+            links.forEach((link, index) => {
+                link.style.animation = `slideIn 0.3s ease forwards ${index * 0.1}s`;
+            });
+        }
+        window.addEventListener("scroll", () => {
+            const header = document.querySelector("header");
+            if (window.scrollY > 10) {
+                header.classList.add("scrolled");
+            } else {
+                header.classList.remove("scrolled");
+            }
+        });
+    </script>
+    <section class="hero">
+        <div class="hero-content">
+            <h2>Welcome to Christian Foundation Fellowship</h2>
+            <p>Empowering lives through faith, fellowship, and the Word of God.</p>
+            <p class="verse">
+                “Arise, shine, for your light has come, and the glory of the Lord rises upon you.”<br>
+                <span class="reference">— Isaiah 60:1</span>
+            </p>
+            <a href="/about.html" class="cta-button">Learn More</a>
+        </div>
+    </section>
+
+    <section class="core-values-section">
+        <div class="core-container">
+
+            <!-- Mission Box -->
+            <div class="core-box mission">
+                <img src="images/mission.jpg" alt="Mission Image" class="core-image">
+                <h3>Our Mission</h3>
+                <p>
+                    Empowering believers to grow in faith, serve with love, and reach the world with the Gospel of Christ.
+                </p>
+            </div>
+
+            <!-- Vision Box -->
+            <div class="core-box vision">
+                <img src="images/vission.jpg" alt="Vision Image" class="core-image">
+                <h3>Our Vision</h3>
+                <p>
+                    To be a Christ-centered fellowship that nurtures spiritual growth, fosters unity, and transforms lives through the power of God’s Word.
+                </p>
+            </div>
+
+            <!-- Inspiration Box -->
+            <div class="core-box inspiration">
+                <img src="images/inspiration.jpg" alt="Inspiration Image" class="core-image">
+                <h3>Inspiration Message</h3>
+                <p>
+                    “Let your light so shine before men, that they may see your good works and glorify your Father in heaven.” — Matthew 5:16
+                </p>
+            </div>
+
+        </div>
+    </section>
+
+    <section class="ministries-section">
+        <h2>Our Ministries</h2>
+        <div class="ministries-container">
+
+            <div class="ministry-grid">
+
+                <!-- Youth Ministry -->
+                <div class="ministry-card">
+                    <img src="images/youth.jpg" alt="Youth Ministry">
+                    <h3>Youth Ministry</h3>
+                    <p>
+                        Empowering the next generation to walk boldly in Christ through fellowship, mentorship, and worship.
+                    </p>
+                    <blockquote class="ministry-verse">
+                        “Don’t let anyone look down on you because you are young, but set an example for the believers...” — 1 Timothy 4:12
+                    </blockquote>
+                </div>
+
+                <!-- Outreach Ministry -->
+                <div class="ministry-card">
+                    <img src="images/outreach.jpg" alt="Outreach Ministry">
+                    <h3>Outreach Ministry</h3>
+                    <p>
+                        Serving our community with compassion, sharing the Gospel, and meeting practical needs in love.
+                    </p>
+                    <blockquote class="ministry-verse">
+                        “Whatever you did for one of the least of these brothers and sisters of mine, you did for me.” — Matthew 25:40
+                    </blockquote>
+                </div>
+
+                <!-- Worship Ministry -->
+                <div class="ministry-card">
+                    <img src="images/worship.jpg" alt="Worship Ministry">
+                    <h3>Worship Ministry</h3>
+                    <p>
+                        Leading hearts into the presence of God through music, prayer, and spiritual expression.
+                    </p>
+                    <blockquote class="ministry-verse">
+                        “Let everything that has breath praise the Lord.” — Psalm 150:6
+                    </blockquote>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <section class="events-section">
+        <div class="events-container">
+            <h2>Upcoming Events</h2>
+
+            <div class="events-grid">
+
+                <!-- Sunday Worship -->
+                <div class="event-card">
+                    <i class="fas fa-church event-icon"></i>
+                    <h3>Sunday Worship Service</h3>
+                    <p>Every Sunday at 10:00 AM</p>
+                    <blockquote class="event-verse">
+                        “For where two or three gather in my name, there am I with them.” — Matthew 18:20
+                    </blockquote>
+                    <a href="https://calendar.google.com/calendar/render?action=TEMPLATE&text=Sunday+Worship+Service&dates=20250907T070000Z/20250907T090000Z&details=Join+us+for+worship+and+fellowship+at+Christian+Foundation+Fellowship&location=Nairobi" class="rsvp-button"
+                        target="_blank">RSVP</a>
+                </div>
+
+                <!-- Midweek Prayer -->
+                <div class="event-card">
+                    <i class="fas fa-praying-hands event-icon"></i>
+                    <h3>Midweek Prayer Meeting</h3>
+                    <p>Wednesdays at 6:30 PM</p>
+                    <blockquote class="event-verse">
+                        “The prayer of a righteous person is powerful and effective.” — James 5:16
+                    </blockquote>
+                    <a href="https://calendar.google.com/calendar/render?action=TEMPLATE&text=Midweek+Prayer+Meeting&dates=20250910T153000Z/20250910T170000Z&details=Come+pray+with+us+every+Wednesday+evening&location=Nairobi" class="rsvp-button" target="_blank">RSVP</a>
+                </div>
+
+                <!-- Community Outreach -->
+                <div class="event-card">
+                    <i class="fas fa-hands-helping event-icon"></i>
+                    <h3>Community Outreach</h3>
+                    <p>Saturday, September 7th at 9:00 AM</p>
+                    <blockquote class="event-verse">
+                        “Let us not love with words or speech but with actions and in truth.” — 1 John 3:18
+                    </blockquote>
+                    <a href="https://calendar.google.com/calendar/render?action=TEMPLATE&text=Community+Outreach&dates=20250907T060000Z/20250907T080000Z&details=Join+us+to+serve+our+community+with+love+and+compassion&location=Nairobi" class="rsvp-button" target="_blank">RSVP</a>
+                </div>
+
+                <!-- Kesha Night -->
+                <div class="event-card">
+                    <i class="fas fa-moon event-icon"></i>
+                    <h3>Kesha Night</h3>
+                    <p>Every 3rd Friday of the month</p>
+                    <blockquote class="event-verse">
+                        “At midnight Paul and Silas were praying and singing hymns to God...” — Acts 16:25
+                    </blockquote>
+                    <a href="https://calendar.google.com/calendar/render?action=TEMPLATE&text=Kesha+Night&dates=20250920T180000Z/20250921T000000Z&details=Night+of+prayer,+worship,+and+spiritual+awakening+every+3rd+Friday&location=Nairobi" class="rsvp-button" target="_blank">RSVP</a>
+                </div>
+
+                <!-- In His Presence Service -->
+                <div class="event-card">
+                    <i class="fas fa-heart event-icon"></i>
+                    <h3>In His Presence Service</h3>
+                    <p>Every 1st Sunday of the month, 8:00 AM – 1:00 PM</p>
+                    <blockquote class="event-verse">
+                        “You make known to me the path of life; in your presence there is fullness of joy...” — Psalm 16:11
+                    </blockquote>
+                    <a href="https://calendar.google.com/calendar/render?action=TEMPLATE&text=In+His+Presence+Service&dates=20250901T050000Z/20250901T100000Z&details=Special+monthly+service+from+8AM+to+1PM+filled+with+worship+and+the+Word&location=Nairobi" class="rsvp-button"
+                        target="_blank">RSVP</a>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <section class="cta-section">
+        <div class="cta-container">
+            <h2>Ready to Take the Next Step?</h2>
+            <p>Whether you're seeking community, purpose, or a deeper walk with Christ — we're here to welcome you.</p>
+
+            <blockquote class="cta-verse">
+                “Therefore go and make disciples of all nations...” — Matthew 28:19
+            </blockquote>
+
+            <div class="cta-buttons">
+                <a href="/about.html" class="cta-button">
+                    <i class="fas fa-info-circle"></i> About Us
+                </a>
+                <a href="/sermons.html" class="cta-button">
+                    <i class="fas fa-book-open"></i> Sermons
+                </a>
+                <a href="/contact.html" class="cta-button">
+                    <i class="fas fa-envelope"></i> Contact Us
+                </a>
+            </div>
+        </div>
+    </section>
+    <footer class="site-footer">
+        <div class="footer-container">
+            <h2>Stay Connected</h2>
+            <p>We’d love to hear from you, pray with you, or welcome you in person.</p>
+
+            <blockquote class="footer-verse">
+                “Let your light shine before others, that they may see your good deeds and glorify your Father in heaven.” — Matthew 5:16
+            </blockquote>
+
+            <div class="footer-contact">
+                <p><i class="fas fa-map-marker-alt"></i> Christian Foundation Fellowship, Nairobi</p>
+                <p><i class="fas fa-phone-alt"></i> +254 712 345678</p>
+                <p><i class="fas fa-envelope"></i> info@cffellowship.org</p>
+            </div>
+
+            <div class="social-icons">
+                <a href="https://facebook.com" target="_blank"><i class="fab fa-facebook-f"></i></a>
+                <a href="https://instagram.com" target="_blank"><i class="fab fa-instagram"></i></a>
+                <a href="https://youtube.com" target="_blank"><i class="fab fa-youtube"></i></a>
+                <a href="https://wa.me/254712345678" target="_blank"><i class="fab fa-whatsapp"></i></a>
+            </div>
+
+            <p class="copyright">&copy; 2025 Christian Foundation Fellowship. All rights reserved.</p>
+        </div>
+    </footer>
+
+    <script>
+        // === Highlight Active Nav Link ===
+        document.addEventListener("DOMContentLoaded", () => {
+            const currentPath = window.location.pathname;
+            const navLinks = document.querySelectorAll(".main-nav a");
+
+            navLinks.forEach(link => {
+                link.classList.remove("active");
+                if (link.getAttribute("href") === currentPath) {
+                    link.classList.add("active");
+                }
+            });
+        });
+
+        // === Animate on Scroll ===
+        function animateOnScroll() {
+            const elements = document.querySelectorAll(".animate-on-scroll");
+            elements.forEach(el => {
+                const rect = el.getBoundingClientRect();
+                if (rect.top < window.innerHeight - 100) {
+                    el.classList.add("visible");
+                }
+            });
+        }
+
+        window.addEventListener("scroll", animateOnScroll);
+        window.addEventListener("load", animateOnScroll);
+    </script>
+    <script>
+        showConfirmation(eventName) {
+            document.getElementById("confirmation-text").innerText =
+                "Thank you for RSVPing to " + eventName + "! Your calendar will open in a new tab.";
+            document.getElementById("confirmation-modal").style.display = "block";
+        }
+
+        function closeModal() {
+            document.getElementById("confirmation-modal").style.display = "none";
+        }
+    </script>
+
+
+</body>
+
+</html>

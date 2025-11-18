@@ -1,0 +1,291 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Contact Us | Christian Foundation Fellowship</title>
+    <link rel="stylesheet" href="styles.css" />
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+
+<body>
+    <!-- Combined Header + Hero Wrapper -->
+    <div class="contact-hero-wrapper">
+        <!-- Navigation Bar -->
+        <header class="site-header">
+            <div class="logo-container">
+                <img src="images/cffi.png" alt="Christian Foundation Fellowship Logo" class="logo-img" />
+                <span class="logo-text">Christian Foundation Fellowship</span>
+            </div>
+            <button class="nav-toggle" aria-label="Toggle navigation">☰</button>
+            <nav class="nav-menu">
+                <ul>
+                    <li><a href="index.html" class="nav-link">Home</a></li>
+                    <li><a href="about.html" class="nav-link">About Us</a></li>
+                    <li><a href="sermons.html" class="nav-link">Sermons</a></li>
+                    <li><a href="contact.html" class="nav-link active">Contact Us</a></li>
+                </ul>
+            </nav>
+        </header>
+
+        <!-- Hero Section -->
+        <section class="contact-header animate-on-scroll">
+            <div class="header-overlay">
+                <h1>Contact Us</h1>
+                <p class="header-tagline">“Call to me and I will answer you...” — Jeremiah 33:3</p>
+            </div>
+        </section>
+    </div>
+
+    <!-- Get Involved Section -->
+    <section class="get-involved animate-on-scroll">
+        <div class="involved-container">
+            <h2>Get Involved at CFF</h2>
+            <p class="intro-text">
+                At Christian Foundation Fellowship, we believe church is more than just Sunday services — it's about building a spiritual family, growing in faith, and serving with purpose.
+            </p>
+            <div class="involved-columns">
+                <div class="column">
+                    <p>
+                        Whether you're new to the faith or looking to deepen your walk with God, we offer pathways to grow, connect, and lead. From small groups to leadership training, there's a place for you to thrive.
+                    </p>
+                </div>
+                <div class="column">
+                    <p>
+                        Join a ministry team, volunteer in outreach, or simply find community in our weekly gatherings. As you plug into life at CFF, we pray you'll experience the joy, warmth, and transformation of being part of a Spirit-led family.
+                    </p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Small Groups Section -->
+    <section class="small-groups animate-on-scroll">
+        <h2>Cell Groups</h2>
+        <p class="groups-message">
+            The life of our church is really found in our small groups (we call them ‘cells’). These groups meet in neighborhoods and homes all around the city during the week. Here, you’ll find close, life-giving and authentic relationships; a community of believers
+            to walk out your faith with; and a place to be discipled, mentored and equipped — not only in your own walk with God, but in impacting the world around you. Our cells are gender-based for more effectiveness, and there is certainly one near
+            you! Fill out the form below and we’ll connect you. We look forward to seeing you in cell, enjoying #cfflife!
+        </p>
+    </section>
+
+    <!-- Contact Form Section -->
+    <section class="contact-form-section animate-on-scroll">
+        <div class="form-container">
+            <h2>Join a Cell Group</h2>
+            <p class="form-intro">
+                Fill in the form below and we’ll connect you to a small group near you. We look forward to seeing you in fellowship, growing in #cfflife.
+            </p>
+            <form id="contactForm">
+                <div class="form-group">
+                    <label for="name">Name *</label>
+                    <input type="text" id="name" name="name" required />
+                </div>
+                <div class="form-group">
+                    <label for="email">Email Address *</label>
+                    <input type="email" id="email" name="email" required />
+                </div>
+                <div class="form-group">
+                    <label for="phone">Phone Number *</label>
+                    <input type="tel" id="phone" name="phone" required />
+                </div>
+                <div class="form-group">
+                    <label for="location">Where do you live?</label>
+                    <input type="text" id="location" name="location" placeholder="Example: Fedha Estate" />
+                </div>
+                <div class="form-group">
+                    <label for="age">Please select your age group</label>
+                    <select id="age" name="age">
+          <option value="">—Please choose an option—</option>
+          <option value="18-25">18–25</option>
+          <option value="26-35">26–35</option>
+          <option value="36-50">36–50</option>
+          <option value="51+">51+</option>
+        </select>
+                </div>
+                <div class="form-group">
+                    <label for="contactMethod">How would you like us to contact you? *</label>
+                    <select id="contactMethod" name="contactMethod" required>
+          <option value="">—Please choose an option—</option>
+          <option value="Phone">Phone</option>
+          <option value="Email">Email</option>
+          <option value="WhatsApp">WhatsApp</option>
+        </select>
+                </div>
+                <button type="submit" class="submit-btn">SEND REQUEST</button>
+            </form>
+
+            <!-- Confirmation Message -->
+            <p id="confirmationMessage" class="confirmation-message"></p>
+        </div>
+    </section>
+
+    <!-- Spiritual Encouragement Overlay -->
+    <div id="encouragementOverlay" class="overlay">
+        <div class="overlay-content">
+            <h2>🙏 Thank You!</h2>
+            <p>Your request has been received. May God bless you and guide your steps as you connect.</p>
+            <button id="closeOverlay" class="close-btn">Close</button>
+        </div>
+    </div>
+
+    <!-- footer section -->
+
+    <footer class="site-footer">
+        <div class="footer-grid">
+            <!-- Service Times -->
+            <div class="footer-column">
+                <h3>Service Times</h3>
+                <ul>
+                    <li>7:00am – 8:00am: Intercessory Service</li>
+                    <li>8:00am – 9:00am: Worship Service</li>
+                    <li>9:00am – 10:00am: First Service</li>
+                    <li>11:00am – 1:00pm: Second Service</li>
+                </ul>
+            </div>
+
+            <!-- Location & Contacts -->
+            <div class="footer-column">
+                <h3>Location & Contacts</h3>
+                <p>Garden Estate Road, Off Thika Rd. Exit 7, Nairobi</p>
+                <p>Office Hours: Tue – Fri, 4:00pm – 5:00pm</p>
+                <p>Call Us:</p>
+                <ul>
+                    <li>+254 729 680 603</li>
+                    <li>+254 101 680 603</li>
+                </ul>
+                <p>Email: <a href="mailto:cffzambezi@gmail.com">cffzambezi@gmail.com</a></p>
+            </div>
+
+            <!-- Social Media -->
+            <div class="footer-column">
+                <h3>Our Social Media</h3>
+                <div class="social-icons">
+                    <a href="#"><i class="fab fa-facebook-f"></i></a>
+                    <a href="#"><i class="fab fa-twitter"></i></a>
+                    <a href="#"><i class="fab fa-instagram"></i></a>
+                    <a href="#"><i class="fab fa-youtube"></i></a>
+                </div>
+            </div>
+        </div>
+
+        <div class="footer-bottom">
+            <p>&copy; 2025 Christian Foundation Fellowship</p>
+        </div>
+    </footer>
+
+    <!-- JavaScript -->
+    <script>
+        const contactForm = document.getElementById('contactForm');
+        const confirmationMessage = document.getElementById('confirmationMessage');
+        const overlay = document.getElementById('encouragementOverlay');
+        const closeOverlay = document.getElementById('closeOverlay');
+
+        contactForm.addEventListener('submit', function(e) {
+            e.preventDefault();
+
+            // Clear previous messages
+            confirmationMessage.textContent = "";
+            const errorFields = contactForm.querySelectorAll('.error-message');
+            errorFields.forEach(el => el.remove());
+
+            let isValid = true;
+
+            // Validate required fields
+            ['name', 'email', 'phone', 'contactMethod'].forEach(id => {
+                const field = document.getElementById(id);
+                if (!field.value.trim()) {
+                    showError(field, "This field is required.");
+                    isValid = false;
+                }
+            });
+
+            // Email format check
+            const email = document.getElementById('email');
+            if (email.value && !email.value.includes('@')) {
+                showError(email, "Please enter a valid email address.");
+                isValid = false;
+            }
+
+            if (!isValid) return;
+
+            // Collect form data
+            const formData = {
+                name: document.getElementById('name').value.trim(),
+                email: email.value.trim(),
+                phone: document.getElementById('phone').value.trim(),
+                location: document.getElementById('location').value.trim(),
+                age: document.getElementById('age').value,
+                contactMethod: document.getElementById('contactMethod').value
+            };
+
+            // Save to localStorage
+            const existingData = JSON.parse(localStorage.getItem('cffFormSubmissions')) || [];
+            existingData.push(formData);
+            localStorage.setItem('cffFormSubmissions', JSON.stringify(existingData));
+
+            // Show confirmation
+            confirmationMessage.textContent = "✅ Your request has been sent successfully!";
+            contactForm.reset();
+            overlay.style.display = 'flex';
+        });
+
+        // Show error message below field
+        function showError(field, message) {
+            const error = document.createElement('div');
+            error.className = 'error-message';
+            error.style.color = '#ff5252';
+            error.style.fontSize = '0.9rem';
+            error.style.marginTop = '5px';
+            error.textContent = message;
+            field.parentNode.appendChild(error);
+        }
+
+        // Close overlay
+        closeOverlay.addEventListener('click', function() {
+            overlay.style.display = 'none';
+        });
+    </script>
+
+    <script>
+        // Toggle navigation
+        const toggleButton = document.querySelector('.nav-toggle');
+        const navMenu = document.querySelector('.nav-menu');
+        const navLinks = document.querySelectorAll('.nav-link');
+
+        toggleButton.addEventListener('click', () => {
+            navMenu.classList.toggle('open');
+
+            // Trigger animation on each link
+            if (navMenu.classList.contains('open')) {
+                navLinks.forEach((link, index) => {
+                    link.style.animation = `slideIn 0.4s ease forwards ${index * 0.1 + 0.2}s`;
+                });
+            } else {
+                navLinks.forEach(link => {
+                    link.style.animation = 'none';
+                });
+            }
+        });
+
+        // Scroll animation
+        const scrollElements = document.querySelectorAll('.animate-on-scroll');
+        const elementInView = (el, offset = 100) =>
+            el.getBoundingClientRect().top <= (window.innerHeight - offset);
+
+        const displayScrollElement = (el) => el.classList.add('visible');
+
+        const handleScrollAnimation = () => {
+            scrollElements.forEach((el) => {
+                if (elementInView(el)) displayScrollElement(el);
+            });
+        };
+
+        window.addEventListener('scroll', handleScrollAnimation);
+        handleScrollAnimation();
+    </script>
+
+</body>
+
+</html>

@@ -1,0 +1,365 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <title>Admin Viewer - CFF Submissions</title>
+    <style>
+        body {
+            background-color: #111;
+            color: #fff;
+            font-family: Arial, sans-serif;
+            padding: 40px;
+        }
+        
+        h2 {
+            color: #fdd835;
+            margin-bottom: 20px;
+        }
+        
+        p {
+            margin-bottom: 20px;
+            font-style: italic;
+        }
+        
+        .viewer-actions {
+            display: flex;
+            gap: 10px;
+            margin-bottom: 20px;
+            flex-wrap: wrap;
+        }
+        
+        .viewer-btn {
+            background-color: #424242;
+            color: #fff;
+            padding: 10px 16px;
+            border: none;
+            border-radius: 8px;
+            cursor: pointer;
+            transition: background-color 0.2s ease;
+        }
+        
+        .viewer-btn:hover {
+            background-color: #616161;
+        }
+        
+        .search-bar {
+            flex: 1;
+            min-width: 200px;
+            padding: 10px;
+            border-radius: 8px;
+            border: none;
+            outline: none;
+        }
+        
+        .empty-state {
+            margin: 20px 0;
+            color: #fff176;
+        }
+        
+        .table-wrap {
+            overflow-x: auto;
+            background-color: rgba(255, 255, 255, 0.05);
+            padding: 10px;
+            border-radius: 12px;
+        }
+        
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            cursor: default;
+        }
+        
+        th,
+        td {
+            padding: 12px 10px;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+            text-align: left;
+        }
+        
+        th {
+            color: #fdd835;
+            font-weight: 600;
+            cursor: pointer;
+        }
+        
+        tr:nth-child(even) {
+            background-color: rgba(255, 255, 255, 0.04);
+        }
+        /* Login box */
+        
+        .login-box {
+            background: #222;
+            padding: 30px;
+            border-radius: 12px;
+            text-align: center;
+            max-width: 400px;
+            margin: 100px auto;
+        }
+        
+        .login-box input {
+            display: block;
+            margin: 10px auto;
+            padding: 10px;
+            border-radius: 8px;
+            border: none;
+            width: 80%;
+        }
+        
+        .login-box button {
+            background: #fdd835;
+            border: none;
+            padding: 10px 20px;
+            border-radius: 8px;
+            cursor: pointer;
+        }
+    </style>
+</head>
+
+<body>
+    <!-- Login Section -->
+    <div id="loginSection" class="login-box">
+        <h2>Admin Login</h2>
+        <input type="text" id="username" placeholder="Username">
+        <input type="password" id="password" placeholder="Password">
+        <button id="loginBtn">Login</button>
+    </div>
+
+    <!-- Admin Viewer Section (hidden until login) -->
+    <div id="adminSection" style="display:none;">
+        <h2>📋 Submissions Viewer (Admin)</h2>
+        <p id="welcomeMsg"></p>
+
+        <div class="viewer-actions">
+            <input type="text" id="searchInput" class="search-bar" placeholder="Search by name, email, or contact method...">
+            <button id="refreshSubmissions" class="viewer-btn">Refresh</button>
+            <button id="exportBtn" class="viewer-btn">Export JSON</button>
+            <button id="exportCsvBtn" class="viewer-btn">Export CSV</button>
+            <button id="clearBtn" class="viewer-btn">Clear Submissions</button>
+            <button id="logoutBtn" class="viewer-btn">Logout</button>
+        </div>
+
+        <div id="emptyState" class="empty-state">No submissions found.</div>
+
+        <div class="table-wrap">
+            <table id="submissionsTable">
+                <thead>
+                    <tr>
+                        <th data-key="name">Name</th>
+                        <th data-key="email">Email</th>
+                        <th data-key="phone">Phone</th>
+                        <th data-key="location">Location</th>
+                        <th data-key="age">Age group</th>
+                        <th data-key="contactMethod">Contact method</th>
+                        <th data-key="timestamp">Date saved</th>
+                    </tr>
+                </thead>
+                <tbody id="submissionsBody"></tbody>
+            </table>
+        </div>
+    </div>
+
+    <script>
+        // Allowed admin accounts
+        const admins = [{
+            username: "admin",
+            password: "cffAdmin2025"
+        }, {
+            username: "godwin",
+            password: "designMaster"
+        }, {
+            username: "teamlead",
+            password: "securePass123"
+        }];
+
+        let currentSortKey = "";
+        let currentSortAsc = true;
+
+        function login() {
+            const user = document.getElementById('username').value.trim();
+            const pass = document.getElementById('password').value.trim();
+
+            const match = admins.find(a => a.username === user && a.password === pass);
+
+            if (match) {
+                localStorage.setItem("isAdmin", "true");
+                localStorage.setItem("adminUser", user);
+                showAdmin();
+                alert(`✅ Logged in as ${user}`);
+            } else {
+                alert("❌ Invalid credentials");
+            }
+        }
+
+        function showAdmin() {
+            document.getElementById('loginSection').style.display = 'none';
+            document.getElementById('adminSection').style.display = 'block';
+            const user = localStorage.getItem("adminUser");
+            document.getElementById('welcomeMsg').textContent = `Welcome, ${user}`;
+            renderSubmissions();
+        }
+
+        function logout() {
+            localStorage.removeItem("isAdmin");
+            localStorage.removeItem("adminUser");
+            document.getElementById('adminSection').style.display = 'none';
+            document.getElementById('loginSection').style.display = 'block';
+        }
+
+        function getSubmissions() {
+            try {
+                const raw = localStorage.getItem('cffFormSubmissions');
+                return raw ? JSON.parse(raw) : [];
+            } catch (e) {
+                console.error('Failed to parse submissions', e);
+                return [];
+            }
+        }
+
+        function formatDate(ts) {
+            if (!ts) return '—';
+            const d = new Date(ts);
+            return d.toLocaleString();
+        }
+
+        function renderSubmissions(filter = "") {
+            const body = document.getElementById('submissionsBody');
+            const table = document.getElementById('submissionsTable');
+            const empty = document.getElementById('emptyState');
+
+            body.innerHTML = '';
+            let submissions = getSubmissions();
+
+            // Apply filter
+            submissions = submissions.filter(s => {
+                const text = `${s.name} ${s.email} ${s.contactMethod}`.toLowerCase();
+                return text.includes(filter.toLowerCase());
+            });
+
+            // Apply sorting
+            if (currentSortKey) {
+                submissions.sort((a, b) => {
+                    let valA = a[currentSortKey] || "";
+                    let valB = b[currentSortKey] || "";
+                    if (currentSortKey === "timestamp") {
+                        valA = a[currentSortKey] || 0;
+                        valB = b[currentSortKey] || 0;
+                    }
+                    if (valA < valB) return currentSortAsc ? -1 : 1;
+                    if (valA > valB) return currentSortAsc ? 1 : -1;
+                    return 0;
+                });
+            }
+
+            if (!submissions.length) {
+                empty.style.display = 'block';
+                table.style.display = 'none';
+                return;
+            }
+
+            empty.style.display = 'none';
+            table.style.display = 'table';
+
+            submissions.forEach((s) => {
+                const tr = document.createElement('tr');
+                tr.innerHTML = `
+          <td>${s.name || '—'}</td>
+          <td>${s.email || '—'}</td>
+          <td>${s.phone || '—'}</td>
+          <td>${s.location || '—'}</td>
+          <td>${s.age || '—'}</td>
+          <td>${s.contactMethod || '—'}</td>
+          <td>${formatDate(s.timestamp)}</td>
+        `;
+                body.appendChild(tr);
+            });
+        }
+
+        // Event listeners
+        document.getElementById('loginBtn').addEventListener('click', login);
+        document.getElementById('logoutBtn').addEventListener('click', logout);
+        document.getElementById('refreshSubmissions').addEventListener('click', () => renderSubmissions());
+        document.getElementById('searchInput').addEventListener('input', (e) => renderSubmissions(e.target.value));
+
+        // Export JSON
+        document.getElementById('exportBtn').addEventListener('click', () => {
+            const data = localStorage.getItem('cffFormSubmissions');
+            if (data) {
+                const blob = new Blob([data], {
+                    type: "application/json"
+                });
+                const url = URL.createObjectURL(blob);
+                const a = document.createElement("a");
+                a.href = url;
+                a.download = "cff-submissions.json";
+                a.click();
+                URL.revokeObjectURL(url);
+            } else {
+                alert("No submissions found.");
+            }
+        });
+
+        // Export CSV
+        document.getElementById('exportCsvBtn').addEventListener('click', () => {
+            const submissions = getSubmissions();
+            if (!submissions.length) {
+                alert("No submissions found.");
+                return;
+            }
+
+            const headers = ["Name", "Email", "Phone", "Location", "Age group", "Contact method", "Date saved"];
+            const rows = submissions.map(s => [
+                s.name || "",
+                s.email || "",
+                s.phone || "",
+                s.location || "",
+                s.age || "",
+                s.contactMethod || "",
+                formatDate(s.timestamp)
+            ]);
+
+            const csvContent = [headers, ...rows].map(e => e.join(",")).join("\n");
+            const blob = new Blob([csvContent], {
+                type: "text/csv"
+            });
+            const url = URL.createObjectURL(blob);
+            const a = document.createElement("a");
+            a.href = url;
+            a.download = "cff-submissions.csv";
+            a.click();
+            URL.revokeObjectURL(url);
+        });
+
+        // Clear submissions
+        document.getElementById('clearBtn').addEventListener('click', () => {
+            if (confirm("⚠️ Are you sure you want to clear all submissions?")) {
+                localStorage.removeItem('cffFormSubmissions');
+                renderSubmissions();
+                alert("All submissions cleared.");
+            }
+        });
+
+        // Column sorting
+        document.querySelectorAll('#submissionsTable th').forEach(th => {
+            th.addEventListener('click', () => {
+                const key = th.getAttribute('data-key');
+                if (currentSortKey === key) {
+                    currentSortAsc = !currentSortAsc; // toggle direction
+                } else {
+                    currentSortKey = key;
+                    currentSortAsc = true;
+                }
+                renderSubmissions(document.getElementById('searchInput').value);
+            });
+        });
+
+        // Auto-login if session exists
+        document.addEventListener('DOMContentLoaded', () => {
+            if (localStorage.getItem("isAdmin") === "true") {
+                showAdmin();
+            }
+        });
+    </script>
+</body>
+
+</html>
